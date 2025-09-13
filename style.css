@@ -1,0 +1,632 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    overflow: hidden;
+    height: 100vh;
+    color: #333;
+}
+
+/* 主容器 */
+.presentation-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 斜向幕布过渡效果 */
+.curtain-left, .curtain-right {
+    position: fixed;
+    top: 0;
+    width: 50vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    z-index: 1000;
+    transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform-origin: center;
+}
+
+.curtain-left {
+    left: 0;
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
+    transform: translateX(0);
+}
+
+.curtain-right {
+    right: 0;
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+    transform: translateX(0);
+}
+
+.curtain-left.open {
+    transform: translateX(-100%);
+}
+
+.curtain-right.open {
+    transform: translateX(100%);
+}
+
+/* 幻灯片容器 */
+.slides-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: translateX(100px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.slide.prev {
+    opacity: 0;
+    transform: translateX(-100px);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 幻灯片内容 */
+.slide-content {
+    max-width: 1200px;
+    width: 90%;
+    text-align: center;
+    padding: 40px;
+}
+
+/* Logo页面样式 */
+.logo-slide .logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.main-logo {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.1));
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.association-name {
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: #2c3e50;
+    letter-spacing: 2px;
+    margin: 0;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* 问题页面样式 */
+.main-question {
+    font-size: 2.8rem;
+    color: #2c3e50;
+    margin-bottom: 60px;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* 卡片容器 */
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.info-card, .action-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    min-width: 280px;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.info-card:hover, .action-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.action-card {
+    cursor: pointer;
+    background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+    color: white;
+    opacity: 1;
+    transform: translateY(0);
+    text-align: center;
+}
+
+.action-card:hover {
+    background: linear-gradient(135deg, #343a40 0%, #212529 100%);
+}
+
+.info-card h3, .action-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.action-card h3 {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.info-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* 介绍页面样式 */
+.intro-slide .intro-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.intro-text-top, .intro-text-bottom {
+    font-size: 1.4rem;
+    line-height: 1.8;
+    color: #555;
+    max-width: 800px;
+}
+
+.hubusec-logo-container {
+    margin: 20px 0;
+}
+
+.hubusec-logo {
+    height: 80px;
+    object-fit: contain;
+}
+
+/* 发展方向页面样式 */
+.section-title {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 50px;
+    font-weight: 300;
+}
+
+.development-areas {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.area-item {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.area-item:hover {
+    transform: translateY(-5px);
+}
+
+.course-note {
+    font-size: 1.2rem;
+    color: #495057;
+    font-weight: 500;
+    margin-top: 30px;
+}
+
+/* 加入我们页面样式 */
+.join-subtitle {
+    font-size: 1.3rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.welcome-text {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.website-info {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: inline-block;
+}
+
+.website-label {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.website-url {
+    font-size: 1.3rem;
+    color: #495057;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.website-note {
+    font-size: 1rem;
+    color: #888;
+}
+
+/* 需求页面样式 */
+.needs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.need-item {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    text-align: left;
+}
+
+.need-item:hover {
+    transform: translateY(-5px);
+}
+
+.need-item h3 {
+    font-size: 1.4rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #6c757d;
+    padding-bottom: 10px;
+}
+
+.need-item p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* 联系我们页面样式 */
+.contact-info {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 50px;
+    display: inline-block;
+}
+
+.contact-info h3 {
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.qq-number {
+    font-size: 1.8rem;
+    color: #495057;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.contact-note {
+    color: #666;
+    line-height: 1.6;
+}
+
+.final-message {
+    margin-top: 40px;
+}
+
+.final-title {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.final-motto {
+    font-size: 1.5rem;
+    color: #6c757d;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.thank-you {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+/* 结束页面样式 */
+.end-slide .end-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.end-logo {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+.end-hubusec-logo {
+    height: 60px;
+    object-fit: contain;
+}
+
+.end-association-name {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    z-index: 2000;
+}
+
+.modal {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 20px;
+    padding: 40px;
+    width: 95vw;
+    height: 90vh;
+    max-width: 1200px;
+    max-height: 800px;
+    overflow-y: auto;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    border: 2px solid #6c757d;
+    z-index: 2001;
+}
+
+.modal.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.modal h2 {
+    font-size: 2rem;
+    color: #212529;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.modal h3 {
+    font-size: 1.3rem;
+    color: #343a40;
+    margin: 20px 0 10px 0;
+    font-weight: 600;
+}
+
+.modal-intro {
+    font-size: 1.4rem;
+    color: #495057;
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.modal-subtitle {
+    font-size: 1.3rem;
+    color: #6c757d;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.modal-text {
+    color: #495057;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.training-list {
+    list-style: none;
+    padding: 0;
+}
+
+.training-list li {
+    background: #f8f9fa;
+    padding: 15px 20px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border-left: 4px solid #6c757d;
+    font-size: 1.1rem;
+}
+
+.competition-section {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.competition-img, .award-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 10px 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.awards-section {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.award-img {
+    max-width: 300px;
+}
+
+/* 进度指示器 */
+.progress-indicator {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+}
+
+.progress-dots {
+    display: flex;
+    gap: 15px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255,255,255,0.8);
+}
+
+.dot.active {
+    background: white;
+    transform: scale(1.2);
+}
+
+.dot:hover {
+    background: rgba(255,255,255,0.8);
+    transform: scale(1.1);
+}
+
+/* 卡片动画 */
+.card-animate {
+    animation: cardSlideIn 0.6s ease forwards;
+}
+
+@keyframes cardSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .association-name {
+        font-size: 2.5rem;
+    }
+    
+    .main-question {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .slide-content {
+        padding: 20px;
+    }
+    
+    .cards-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .info-card, .action-card {
+        min-width: 250px;
+    }
+    
+    .development-areas {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .needs-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal {
+        margin: 20px;
+        padding: 30px;
+    }
+    
+    .awards-section {
+        flex-direction: column;
+    }
+}
